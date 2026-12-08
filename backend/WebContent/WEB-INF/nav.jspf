@@ -1,0 +1,36 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="com.classmanage.model.User" %>
+<%
+  User loginUser = (User) session.getAttribute("loginUser");
+  String path = request.getServletPath();
+  String ctx = request.getContextPath();
+  boolean isAdmin = loginUser != null && loginUser.isAdmin();
+  String[] pages  = {"/main", "/person", "/committee", "/duty", "/activity", "/fund", "/leave", "/honor", "/message", "/stats"};
+  String[] icons  = {"📊", "👥", "🏅", "🧹", "🎈", "💰", "📝", "🏆", "💬", "📈"};
+  String[] labels = {"仪表盘", "班级人员管理", "班委会管理", "值日安排管理", "班级活动记录", "班费管理", "请假管理", "荣誉记录", "班级留言簿", "查询与统计"};
+%>
+<aside>
+  <div class="brand">
+    <div class="mark">🎓</div>
+    <div><b>班级管理系统</b><span>计算机2502班</span></div>
+  </div>
+  <nav>
+    <% for (int i = 0; i < pages.length; i++) { %>
+      <a class="nav-item <%= path.startsWith(pages[i]) ? "on" : "" %>" href="<%= ctx + pages[i] + (i == 0 ? "?method=index" : "?method=index") %>">
+        <span style="width:20px;text-align:center"><%= icons[i] %></span><span><%= labels[i] %></span>
+      </a>
+    <% } %>
+    <a class="nav-item" href="<%= ctx %>/reflect?method=reflect">
+      <span style="width:20px;text-align:center">🧪</span><span>反射机制测试页</span>
+    </a>
+  </nav>
+  <div class="side-user">
+    <div class="avatar"><%= loginUser.getRealName().substring(0, 1) %></div>
+    <div class="info">
+      <b><%= loginUser.getRealName() %></b>
+      <span><%= loginUser.getRoleName() %></span>
+    </div>
+    <a href="<%= ctx %>/password?method=index" title="修改密码" style="text-decoration:none;color:var(--text-2);font-size:16px">🔑</a>
+    <a href="<%= ctx %>/login?method=logout" style="text-decoration:none;color:var(--text-2);font-size:16px">⏻</a>
+  </div>
+</aside>
